@@ -24,10 +24,12 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
-            'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
+            'username' => $this->faker->unique()->userName(),
             'password' => static::$password ??= Hash::make('password'),
+            'fullname' => $this->faker->name(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'phone' => $this->faker->phoneNumber(),
+            'role_id' => $this->faker->numberBetween(1, 3), // Assuming roles with IDs 1 to 5 exist
             'remember_token' => Str::random(10),
         ];
     }
